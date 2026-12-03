@@ -1,0 +1,26 @@
+name: Build TikTokJumps
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          build-config: Release
+          # sdk: given (по умолчанию) — возьмёт SDK 5.11.2 из mod.json (это GD 2.2081)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TikTokJumps-win
+          path: ${{ steps.build.outputs.build-output }}/*.geode
